@@ -10,12 +10,12 @@ More information on Swaks: https://www.jetmore.org/john/code/swaks/
 
 ## Usage
 
-The container has `swaks` as its entrypoint, so all arguments are passed directly to it.
+The container does not set an entrypoint, so invoke `swaks` (or any other shell command) explicitly.
 
 Send a simple test mail:
 
 ```
-docker run --rm trion/swaks \
+docker run --rm trion/swaks swaks \
     --to recipient@example.com \
     --from sender@example.com \
     --server smtp.example.com
@@ -24,7 +24,7 @@ docker run --rm trion/swaks \
 Send via authenticated submission with STARTTLS:
 
 ```
-docker run --rm trion/swaks \
+docker run --rm trion/swaks swaks \
     --to recipient@example.com \
     --from sender@example.com \
     --server smtp.example.com:587 \
@@ -37,7 +37,13 @@ docker run --rm trion/swaks \
 Show all options:
 
 ```
-docker run --rm trion/swaks --help
+docker run --rm trion/swaks swaks --help
+```
+
+Drop into a shell to explore the image:
+
+```
+docker run --rm -it trion/swaks sh
 ```
 
 ## Tags
