@@ -1,0 +1,11 @@
+image: trion/swaks:latest
+manifests:
+  - image: trion/swaks:latest-amd64
+    platform:
+      architecture: amd64
+      os: linux
+  - image: trion/swaks:latest-arm64v8
+    platform:
+      architecture: arm64
+      os: linux
+      variant: v8
